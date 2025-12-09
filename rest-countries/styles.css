@@ -1,0 +1,250 @@
+/* Basic reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.app-header {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  background: radial-gradient(circle at top, #1d4ed8, #020617);
+  color: #f9fafb;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.app-header h1 {
+  font-size: 1.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.app-header p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* Main layout */
+.app-main {
+  flex: 1;
+  padding: 1rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Search area */
+.search-section {
+  margin-bottom: 1rem;
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+.search-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.search-controls label {
+  font-size: 0.9rem;
+  color: #cbd5f5;
+}
+
+#searchType {
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid #4b5563;
+  background: #020617;
+  color: #e5e7eb;
+  outline: none;
+}
+
+#searchType:focus {
+  border-color: #22c55e;
+}
+
+.search-input-wrapper {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+#searchInput {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid #4b5563;
+  background: #020617;
+  color: #e5e7eb;
+  outline: none;
+}
+
+#searchInput::placeholder {
+  color: #6b7280;
+}
+
+#searchInput:focus {
+  border-color: #22c55e;
+}
+
+#clearBtn {
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.5rem;
+  border: none;
+  background: #ef4444;
+  color: #f9fafb;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s;
+}
+
+#clearBtn:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.status {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+/* Country grid */
+.countries-section {
+  margin-top: 0.5rem;
+}
+
+.countries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+/* Country card */
+.country-card {
+  background: rgba(2,6,23,0.78);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.country-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+  border-color: #22c55e;
+}
+
+.country-flag-wrapper {
+  width: 100%;
+  height: 140px;
+  overflow: hidden;
+  background: #020617;
+}
+
+.country-flag {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.country-body {
+  padding: 0.75rem 0.9rem 0.9rem;
+}
+
+.country-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: #e5e7eb;
+}
+
+.country-meta {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #9ca3af;
+}
+
+.country-meta span {
+  display: block;
+}
+
+.country-meta strong {
+  color: #e5e7eb;
+}
+
+/* Footer */
+.app-footer {
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  border-top: 1px solid #1f2937;
+  background: #020617;
+}
+
+.app-footer a {
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+.app-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+  .app-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .search-section {
+    padding: 0.75rem;
+  }
+
+  .country-flag-wrapper {
+    height: 120px;
+  }
+}
+
+/* Smudged flag overlay shown after long hover */
+#flagOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  background-position: center;
+  background-size: cover;
+  filter: blur(10px) saturate(2.5) brightness(0.8);
+  transform: scale(1.03);
+  mix-blend-mode:exclusion;
+}
+
+#flagOverlay.active {
+  opacity: 0.46;
+}
+
+/* Keep main content above the overlay so the overlay appears behind content */
+.app-header, .app-main, .app-footer {
+  position: relative;
+  z-index: 1;
+}

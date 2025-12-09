@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>REST Countries Explorer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>REST Countries Explorer</h1>
+    <p>View and search countries by name, code, continent, and capital</p>
+  </header>
+
+  <main class="app-main">
+    <section class="search-section">
+      <div class="search-controls">
+        <label for="searchType">Search by:</label>
+        <select id="searchType">
+          <option value="name">Name</option>
+          <option value="code">Country Code</option>
+          <option value="continent">Continent (Region)</option>
+          <option value="capital">Capital</option>
+        </select>
+      </div>
+
+      <div class="search-input-wrapper">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Type to search..."
+        />
+        <button id="clearBtn">Clear</button>
+      </div>
+
+      <p class="status" id="statusText">Loading countries...</p>
+    </section>
+
+    <section class="countries-section">
+      <div id="countriesContainer" class="countries-grid">
+        <!-- Country cards will be injected here -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>
+      Data from
+      <a href="https://restcountries.com/" target="_blank" rel="noopener">
+        REST Countries API
+      </a>
+    </small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
